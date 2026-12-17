@@ -54,8 +54,8 @@ jobs:
           RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK" ]; then
-            echo "Error: RENDER_DEPLOY_HOOK secret is not configured in GitHub repository settings."
-            exit 1
+            echo "::warning::RENDER_DEPLOY_HOOK secret is not configured; skipping Render deployment."
+            exit 0
           fi
           curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
           echo "Render deployment triggered successfully."
