@@ -1,0 +1,61 @@
+name: MediBook CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # Stage 1: Continuous Integration (CI)
+  test:
+    name: Continuous Integration (Pytest)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run automated tests with Pytest
+        run: pytest -v
+
+      - name: Report test status
+        if: always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "CI passed: All Pytest checks succeeded."
+          else
+            echo "CI failed: Pytest reported errors. Deployment will be skipped."
+          fi
+
+  # Stage 2: Continuous Delivery / Deployment (CD)
+  deploy:
+    name: Continuous Deployment (Render)
+    runs-on: ubuntu-latest
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Error: RENDER_DEPLOY_HOOK secret is not configured in GitHub repository settings."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST "$RENDER_DEPLOY_HOOK"
+          echo "Render deployment triggered successfully."

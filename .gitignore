@@ -1,0 +1,28 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite database files (created automatically on startup)
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables and secrets
+.env
+.env.local
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
