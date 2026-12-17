@@ -103,7 +103,7 @@ def render_header() -> None:
     st.markdown(
         """
         <div class="medibook-header">
-            <h1 class="medibook-title">MediBook</h1>
+            <div class="medibook-title">MediBook</div>
             <p class="medibook-subtitle">Clinic Appointment Management System</p>
         </div>
         """,

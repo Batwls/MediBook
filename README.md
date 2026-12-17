@@ -1,7 +1,9 @@
 # MediBook — Clinic Appointment Management System
 
 **Course:** Management and IT-Consulting in Health Service (WS 2026/27)  
-**Purpose:** Academic demonstration project illustrating Agile software development, automated testing, and a working CI/CD pipeline for a healthcare web application.
+**Purpose:** Academic demonstration project illustrating Agile software development, automated testing, and a working CI/CD pipeline for a healthcare web application.  
+**Live Application:** [https://medibook-j2g4.onrender.com/](https://medibook-j2g4.onrender.com/)  
+**GitHub Repository:** [https://github.com/Batwls/MediBook](https://github.com/Batwls/MediBook)
 
 > **Disclaimer:** MediBook is built exclusively for academic demonstration. All sample records are fictional. Do not enter, collect, or store real patient medical data.
 
@@ -171,8 +173,10 @@ pytest -v
 
 ## 10. Render Deployment Instructions
 
+Live deployment URL: **[https://medibook-j2g4.onrender.com/](https://medibook-j2g4.onrender.com/)**
+
 1. Log in to [Render](https://render.com/) and click **New +** -> **Web Service**.
-2. Connect your GitHub account and select your `medibook` repository.
+2. Connect your GitHub account and select your `Batwls/MediBook` repository.
 3. Render can read settings from `render.yaml`, or you can verify them manually:
    - **Runtime:** Python
    - **Build Command:** `pip install -r requirements.txt`
